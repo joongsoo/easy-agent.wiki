@@ -1,1 +1,2 @@
-Welcome to the easy-agent wiki!
+- easy-agent-api : Modules that do not change often. it is for extends easy-agent.
+- easy-agent-core : Encapsulate complex bytecode transform logic.
