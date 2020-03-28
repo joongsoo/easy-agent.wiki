@@ -1,6 +1,8 @@
 # Architecture
 `easy-agent` separated two module.
 
+![image](https://user-images.githubusercontent.com/15869525/77816912-24d87a80-710a-11ea-9afc-2d3e9fa8d934.png)
+
 ## easy-agent-api
 Modules that do not change often. it is for extends easy-agent.
 
