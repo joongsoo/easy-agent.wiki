@@ -1,12 +1,12 @@
-# Summary
+## Summary
 You can extends this module through `Plugin`.
 
 `Plugin` allows you to define the behavior for proxy injection.
 
 Everything about the extension is defined in `easy-agent-api`.
 
-# Make reusable plugin.
-## Create your plugin project
+## Make reusable plugin.
+### Create your plugin project
 #### (1) Add `easy-agent-api` to your `pom.xml`
 
 ```xml
@@ -59,7 +59,7 @@ public class YourPlugin implements Plugin {
 Make jar, and using it.
 
 
-## Apply your Plugin.
+### Apply your Plugin.
 #### (1) Add your Plugin jar to `pom.xml`
 Register your plugin jar developed in the code above.
 
