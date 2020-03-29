@@ -14,3 +14,7 @@ You can inject proxy code to class bytecode through implements this module.
 
 ## easy-agent-core
 Encapsulate complex bytecode transform logic. It makes it possible for developers to develop bytecode transform without knowing it.
+
+
+# Version policy
+TODO.
