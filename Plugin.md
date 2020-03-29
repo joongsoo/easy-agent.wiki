@@ -13,7 +13,7 @@ Everything about the extension is defined in `easy-agent-api`.
 <dependency>
     <groupId>software.fitz</groupId>
     <artifactId>easy-agent-core</artifactId>
-    <version>0.1.0-RELEASE</version>
+    <version>0.2.0-RELEASE</version>
 </dependency>
 ```
 
