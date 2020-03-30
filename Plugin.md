@@ -6,7 +6,7 @@ You can extends this module through `Plugin`.
 Everything about the extension is defined in `easy-agent-api`.
 
 ## Make reusable plugin.
-### Create your plugin project
+### 1. Create your plugin project
 #### (1) Add `easy-agent-api` to your `pom.xml`
 
 ```xml
@@ -59,7 +59,7 @@ public class YourPlugin implements Plugin {
 Make jar, and using it.
 
 
-### Apply your Plugin.
+### 2. Apply your Plugin.
 #### (1) Add your Plugin jar to `pom.xml`
 Register your plugin jar developed in the code above.
 
