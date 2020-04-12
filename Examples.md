@@ -14,28 +14,40 @@ This example is measure to execution time.
 ```java
 public class TimeMeasureInterceptor implements AroundInterceptor {
     private static final ThreadLocal<Long> START_TIME = new ThreadLocal<>();
+    
+    private TimeMeasureLogSender timeMeasureLogSender;
+
+    public TimeMeasureInterceptor(TimeMeasureLogSender timeMeasureLogSender) {
+        this.timeMeasureLogSender = timeMeasureLogSender;
+    }
 
     @Override
-    public Object[] before(Object target, Object[] args) {
+    public Object[] before(Object target, Method targetMethod, Object[] args) {
         START_TIME.set(System.currentTimeMillis());
         return args;
     }
 
     @Override
-    public Object after(Object target, Object returnedValue, Object[] args) {
-        logMeasure();
-        return null;
+    public Object after(Object target, Method targetMethod, Object returnedValue, Object[] args) {
+        
+        logMeasure(target, targetMethod);
+        return returnedValue;
     }
 
     @Override
-    public void thrown(Object target, Throwable t, Object[] args) {
-        logMeasure();
+    public void thrown(Object target, Method targetMethod, Throwable t, Object[] args) {
+        logMeasure(target, targetMethod);
     }
 
-    private void logMeasure() {
+    private void logMeasure(Object target, Method targetMethod) {
+        
         try {
             long executionTime = System.currentTimeMillis() - START_TIME.get();
-            TimeMeasureLogger.log(executionTime);
+            
+            timeMeasureLogSender.send(target.getClass().getSimpleName(), 
+                    targetMethod.getName(),
+                    targetMethod.getParameterTypes(),
+                    executionTime);
         } finally {
             START_TIME.remove();
         }
