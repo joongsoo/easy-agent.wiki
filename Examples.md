@@ -1,3 +1,14 @@
+# Examples
+## Table of content
+- [Interceptor](#Interceptor)
+    - [Replacing method arguments](#Replacing-method-arguments)
+    - [Replacing method return value](#Replacing-method-return-value)
+    - [Handle exception thrown by interceptor](#Handle-exception-thrown-by-interceptor)
+    - [Sharing states in interceptor](#Sharing-states-in-interceptor)
+
+<br/>
+
+## Interceptor
 ### Replacing method arguments
 Every method in `AroundInterceptor`, That's takes the arguments of the target method, the `args` argument. `args` argument is guaranteed not null. so not need null check.
 
@@ -19,30 +30,36 @@ public class YourInterceptor implements AroundInterceptor {
 }
 ```
 
+<br/>
+
 ### Replacing method return value
 `after` method in `AroundInterceptor`, it have `returnedValue` argument. it is representing target method's return value.
 
 Like the `before` method, you can change return value of the target method through change this value.
 
 ```java
-public class YourInterceptor implements AroundInterceptor {
+public class DecorateHelloInterceptor implements AroundInterceptor {
 
     @Override
     public Object after(Object targetObject, Method targetMethod, Object returnedValue, Object[] args) {
-        
-        if (targetObject instanceof User 
-                && "getName".equals(targetMethod.getName()) 
-                && returnedValue instanceof String) {
-            return returnedValue + " Hello!"
+
+        if (returnedValue instanceof String) {
+            return returnedValue + " Hello!";
         }
-        
+
         return returnedValue;
     }
 }
 ```
 
-### Handle exception
-TODO
+<br/>
+
+### Handle exception thrown by interceptor
+Sometimes, interceptors can throw exceptions due to developer mistakes.
+
+However, this exception should not be propagated to the target method.
+
+<br/>
 
 ### Sharing states in interceptor
 `AroundInterceptor`'s methods injected in target method body. so interceptor's methods run in same thread.
