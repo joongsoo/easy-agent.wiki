@@ -58,6 +58,7 @@ public class YourPlugin implements Plugin {
 #### (4) The end.
 Make jar, and using it.
 
+<br/>
 
 ### 2. Apply your Plugin.
 #### (1) Add your Plugin jar to `pom.xml`
@@ -80,4 +81,5 @@ public class Bootstrap {
 }
 ```
 
-
+<br/>
+<br/>
