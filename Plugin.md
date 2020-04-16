@@ -1,9 +1,19 @@
+## Table of content
+- [Summary](#summary)
+- [Make reusable plugin](#make-reusable-plugin)
+    - [1. Create your plugin project](#1-create-your-plugin-project)
+    - [2. Apply your plugin](#2-apply-your-plugin)
+
+<br/>
+
 ## Summary
 You can extends this module through `Plugin`.
 
 `Plugin` allows you to define the behavior for proxy injection.
 
 Everything about the extension is defined in `easy-agent-api`.
+
+<br/>
 
 ## Make reusable plugin.
 ### 1. Create your plugin project
@@ -60,7 +70,7 @@ Make jar, and using it.
 
 <br/>
 
-### 2. Apply your Plugin.
+### 2. Apply your plugin
 #### (1) Add your Plugin jar to `pom.xml`
 Register your plugin jar developed in the code above.
 
