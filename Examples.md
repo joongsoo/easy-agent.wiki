@@ -1,7 +1,47 @@
 ### Replacing method arguments
-TODO
+Every method in `AroundInterceptor`, That's takes the arguments of the target method, the `args` argument. `args` argument is guaranteed not null. so not need null check.
+
+`before` method returns args by default. However, if you change this and then return, you can change the arguments of the target method.
+
+Looking this example, this interceptor changed target method's first argument value to `fitz`
+
+```java
+public class YourInterceptor implements AroundInterceptor {
+
+    @Override
+    public Object[] before(Object target, Method targetMethod, Object[] args) {
+        if (args.length > 0 && args[0] instanceof String) {
+            args[0] = "fitz";
+        }
+
+        return args;
+    }
+}
+```
 
 ### Replacing method return value
+`after` method in `AroundInterceptor`, it have `returnedValue` argument. it is representing target method's return value.
+
+Like the `before` method, you can change return value of the target method through change this value.
+
+```java
+public class YourInterceptor implements AroundInterceptor {
+
+    @Override
+    public Object after(Object targetObject, Method targetMethod, Object returnedValue, Object[] args) {
+        
+        if (targetObject instanceof User 
+                && "getName".equals(targetMethod.getName()) 
+                && returnedValue instanceof String) {
+            return returnedValue + " Hello!"
+        }
+        
+        return returnedValue;
+    }
+}
+```
+
+### Handle exception
 TODO
 
 ### Sharing states in interceptor
@@ -54,7 +94,3 @@ public class TimeMeasureInterceptor implements AroundInterceptor {
     }
 }
 ```
-
-## TODO
-- Replacing method arguments & return value
-- Exception handling
