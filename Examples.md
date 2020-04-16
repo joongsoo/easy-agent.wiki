@@ -3,8 +3,9 @@
 - [Interceptor](#Interceptor)
     - [Replacing method arguments](#Replacing-method-arguments)
     - [Replacing method return value](#Replacing-method-return-value)
-    - [Handle exception thrown by interceptor](#Handle-exception-thrown-by-interceptor)
+    - [Handle exception thrown by target method](#Handle-exception-thrown-by-target-method)
     - [Sharing states in interceptor](#Sharing-states-in-interceptor)
+- [ExceptionHandler](#exceptionHandler)
 
 <br/>
 
@@ -54,10 +55,26 @@ public class DecorateHelloInterceptor implements AroundInterceptor {
 
 <br/>
 
-### Handle exception thrown by interceptor
-Sometimes, interceptors can throw exceptions due to developer mistakes.
+### Handle exception thrown by target method
+The interceptor can detect exceptions thrown by the target method.
 
-However, this exception should not be propagated to the target method.
+So you can define the behavior when throwing an exception in the target method.
+
+```java
+public class CollectErrorInterceptor implements AroundInterceptor {
+    
+    private ErrorCollector errorCollector;
+
+    public CollectExceptionInterceptor(ErrorCollector errorCollector) {
+        this.errorCollector = errorCollector;
+    }
+
+    @Override
+    public void thrown(Object targetObject, Method targetMethod, Throwable t, Object[] args) {
+        errorCollector.send(targetMethod.getName(), t, args);
+    }
+}
+```
 
 <br/>
 
@@ -111,3 +128,10 @@ public class TimeMeasureInterceptor implements AroundInterceptor {
     }
 }
 ```
+
+<br/>
+
+## ExceptionHandler
+Sometimes, interceptors can throw exceptions due to developer mistakes.
+
+However, this exception should not be propagated to the target method.
