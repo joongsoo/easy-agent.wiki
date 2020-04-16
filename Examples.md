@@ -1,4 +1,3 @@
-# Examples
 ## Table of content
 - [Interceptor](#Interceptor)
     - [Replacing method arguments](#Replacing-method-arguments)
