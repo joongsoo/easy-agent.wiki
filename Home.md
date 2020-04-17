@@ -27,7 +27,7 @@ Encapsulate complex bytecode transform logic. It makes it possible for developer
 ## Version policy
 The version policy follows semantic versioning.
 
-![image](https://user-images.githubusercontent.com/15869525/79593874-0ec14700-8117-11ea-8eb5-ae24688f6b7c.png)
+![image](https://user-images.githubusercontent.com/15869525/79594848-c7d45100-8118-11ea-9c62-d31a1735c57c.png)
 
 #### Major version
 The overall API is changing. Not at all backward compatible.
