@@ -1,7 +1,7 @@
 ## Table of content
 - [About easy-agent (TODO)](#)
 - [Architecture](#architecture)
-- [Version policy (TODO)](#)
+- [Version policy](#Version-policy)
 
 ## Architecture
 `easy-agent` has two module.
@@ -25,4 +25,19 @@ Encapsulate complex bytecode transform logic. It makes it possible for developer
 <br/>
 
 ## Version policy
-TODO.
+The version policy follows semantic versioning.
+
+![image](https://user-images.githubusercontent.com/15869525/79593874-0ec14700-8117-11ea-8eb5-ae24688f6b7c.png)
+
+#### Major version
+The overall API is changing. Not at all backward compatible.
+
+#### Minor version
+Simply put, `easy-agent-api` is changed or new ones are added.
+
+If this version is different, there may be some incompatibilities.
+
+#### Patch version
+The hidden part of `easy-agent-api` is changed, or` easy-agent-core` is changed.
+
+Fully backward compatible. That is, if they have the same minor version, they are fully compatible.
