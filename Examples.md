@@ -4,8 +4,6 @@
     - [Replacing method return value](#Replacing-method-return-value)
     - [Handle exception thrown by target method](#Handle-exception-thrown-by-target-method)
     - [Sharing states in interceptor](#Sharing-states-in-interceptor)
-- [ExceptionHandler](#exceptionHandler)
-    - [Register ExceptionHandler](#Register-ExceptionHandler)
 
 <br/>
 
