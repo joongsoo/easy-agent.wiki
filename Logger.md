@@ -43,9 +43,12 @@ public class PremainClass {
 }
 ```
 <br/>
-Log writing is handled by different threads for application performance. logging thread is single thread, so do not block this.
 
-If using blocking IO, recommended to define and use a separate thread inside the appender.
+> ❗️**Log writing is handled by different threads for application performance.**
+> 
+> And logging thread is single thread, so do not block this.
+> 
+> If using blocking IO, recommended to define and use a separate thread inside the appender.
 
 <br/>
 <br/>
