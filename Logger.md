@@ -21,7 +21,26 @@ public interface AgentLogger {
 ## Register custom appender
 `AgentLogger` defaults use to standard output. but you can use other logging process through make custom appender.
 
+If you want define custom appender, register your custom appender to `LogAppenderRegistry`.
+
+If not initialized `AgentLoggerRegisty` before `AgentLoggerFactory.getLogger()` is called for the first time, the default class `Simple` is used.
+
 ```java
+public class PremainClass {
+
+    public static void premain(String args, Instrumentation instrumentation) {
+        LogAppenderRegistry.init(Arrays.asList(
+                new SimpleStreamAppender(), // Default provided class (console logger)
+                new KafkaLogAppender("localhost", "9092"...),
+                new FileLogAppender("/path/to/log"),
+                new EtcYourDefinedAppender()
+        ));
+
+        new EasyAgentBootstrap(args, instrumentation)
+                .addPlugin(new YourPlugin())
+                .start();
+    }
+}
 ```
 
 Log writing is handled by different threads for application performance. logging thread is single thread, so do not block this.
