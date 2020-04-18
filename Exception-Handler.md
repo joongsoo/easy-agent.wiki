@@ -39,5 +39,23 @@ public class YourExceptionHandler implements ExceptionHandler<YourInterceptor> {
 > This is why a default constructor should be provided.
 
 <br/>
+
+#### (2) Register to agent
+Register when initialize `EasyAgentBootstrap` in your agent.
+
+```java
+public class PremainClass {
+    
+    public static void premain(String args, Instrumentation instrumentation) {
+        
+        new EasyAgentBootstrap(args, instrumentation)
+                .addPlugin(new YourPlugin())
+                .addExceptionHandler(new YourExceptionHandler())
+                .start();
+    }
+}
+```
+
+<br/>
 <br/>
 <br/>
