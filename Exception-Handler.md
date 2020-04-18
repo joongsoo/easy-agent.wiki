@@ -56,6 +56,28 @@ public class PremainClass {
 }
 ```
 
+You can using anonymous class or lambda expression.
+
+```java
+public class PremainClass {
+
+    public static void premain(String args, Instrumentation instrumentation) {
+
+        new EasyAgentBootstrap(args, instrumentation)
+                .addPlugin(new YourPlugin())
+                .addExceptionHandler(new ExceptionHandler<YourInterceptor>() {
+
+                    @Override
+                    public void handle(Object targetObject, Method targetMethod, 
+                                       YourInterceptor interceptor, Throwable t, Object[] methodArgs) {
+
+                    }
+                })
+                .start();
+    }
+}
+```
+
 <br/>
 <br/>
 <br/>
