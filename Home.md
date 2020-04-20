@@ -1,12 +1,21 @@
 ## Table of content
-- [About easy-agent (TODO)](#)
+- [About](#About)
 - [Architecture](#architecture)
 - [Version policy](#Version-policy)
 
 <br/>
 
 ## About
+`easy-agent` is a framework for make easy to develop java agent.
 
+[java bytecode instrumentation](https://docs.oracle.com/javase/8/docs/technotes/guides/instrumentation/index.html) is hard and complexibility. and has more difficulty of debugging.
+
+But it has the great advantage of being able to inject logic from outside of application.
+
+As the infrastructure evolves, the need for java-agent will grow. 
+Because it is possible to create a clean architecture by separating the infrastructure interest code into an agent layer.
+
+If the infrastructure-dependent code is separated into an agent layer, the application developer does not need to care about the environment in which the application will operate.
 
 <br/>
 
