@@ -25,9 +25,8 @@ If the infrastructure-dependent code is separated into an agent layer, the appli
 ![image](https://user-images.githubusercontent.com/15869525/77816912-24d87a80-710a-11ea-9afc-2d3e9fa8d934.png)
 
 ### easy-agent-api
-Modules that do not change often. it is for extends easy-agent.
+This module representation to agent's purpose. it is for extends easy-agent.
 
-This module representation to agent's purpose.
 - Which class and method to convert. (`TransformStrategy`, `TransformDefinition`)
 - Which proxy code to inject. (`AroundInterceptor`)
 
